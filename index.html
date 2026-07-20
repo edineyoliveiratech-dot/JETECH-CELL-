@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JETECH CELL - Assistência Técnica e Acessórios</title>
+  <!-- Lucide Icons para ícones modernos -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      /* Paleta de Cores Profissional Premium */
+      --bg-dark: #0B0E14;        /* Fundo principal (Chumbo Profundo) */
+      --bg-card: #161B26;        /* Fundo dos cartões e caixas */
+      --bg-card-hover: #1F2636;  /* Efeito de destaque */
+      --primary: #00F0FF;        /* Destaque principal (Azul Ciano Electric) */
+      --primary-dark: #00A3FF;   /* Gradients e detalhes secundários */
+      --text-white: #FFFFFF;     /* Texto de alto contraste */
+      --text-gray: #94A3B8;      /* Texto secundário/suave */
+      --border: #232D3F;         /* Bordas elegantes */
+      --success: #00E676;        /* Verde WhatsApp vibrante */
+      --instagram: #E1306C;      /* Rosa/Vermelho Instagram */
+      --gold: #FFD700;           /* Cor para os pontos/recompensas */
+      --vip-purple: #9d4edd;     /* Cor de destaque do Cliente VIP */
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Container de App Mobile */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      position: relative;
+      padding-bottom: 75px;
+    }
+
+    /* Cabeçalho Elegante */
+    header {
+      background-color: rgba(22, 27, 38, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 12px 15px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    header a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    header img {
+      max-height: 42px;
+      max-width: 100%;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0, 240, 255, 0.2));
+    }
+
+    /* Seções e Navegação */
+    .section {
+      display: none;
+      padding: 15px;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Layout da Tela Inicial */
+    .brand-card {
+      background: linear-gradient(135deg, #161B26 0%, #1F293D 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 15px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-white);
+      letter-spacing: 1px;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 4px;
+      margin-bottom: 5px;
+    }
+
+    .info-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .info-item i {
+      color: var(--primary);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--text-white);
+      margin-bottom: 2px;
+      font-size: 0.95rem;
+    }
+
+    .info-item p {
+      color: var(--text-gray);
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    .actions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Estilos do Formulário de Auth (Login/Cadastro) */
+    .auth-toggle {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+
+    .auth-toggle button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-gray);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .auth-toggle button.active {
+      background: var(--primary);
+      color: #000;
+    }
+
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    /* Grid do Sistema de Login Diário */
+    .reward-banner {
+      background: linear-gradient(135deg, rgba(255,215,0,0.15) 0%, rgba(22,27,38,1) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .reward-title {
+      color: var(--gold);
+      font-size: 1.3rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .points-display {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #FFF;
+      margin: 10px 0 5px 0;
+    }
+
+    .value-display {
+      color: var(--success);
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    /* Caixa de Código de Convite no Painel */
+    .invite-box {
+      background: rgba(0, 240, 255, 0.08);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .invite-code-tag {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 2px;
+      background: var(--bg-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 8px 0;
+      border: 1px dashed var(--primary);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin: 15px 0;
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 2px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.3s ease;
+    }
+
+    .day-card.completed {
+      border-color: var(--success);
+      background: rgba(0, 230, 118, 0.15);
+      color: var(--success);
+    }
+
+    .day-card.bonus {
+      border-color: var(--gold);
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    .day-name {
+      font-size: 0.65rem;
+      color: var(--text-gray);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .day-card.completed .day-name {
+      color: var(--success);
+    }
+
+    .day-pts {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .obs-box {
+      background: rgba(0, 240, 255, 0.05);
+      border: 1px dashed var(--primary);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--text-gray);
+      line-height: 1.4;
+      margin-top: 15px;
+      text-align: center;
+    }
+
+    /* Estilos Específicos para o Cliente VIP */
+    .vip-card {
+      background: linear-gradient(135deg, rgba(157, 78, 221, 0.15) 0%, rgba(22, 27, 38, 1) 100%);
+      border: 1px solid var(--vip-purple);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    .vip-title {
+      color: #c77dff;
+      font-size: 1.4rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .vip-price-box {
+      text-align: center;
+      background: rgba(157, 78, 221, 0.1);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0 20px 0;
+      border: 1px dashed var(--vip-purple);
+    }
+
+    .vip-price {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #FFF;
+    }
+
+    .vip-benefits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .vip-benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-card);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .vip-benefit-item i {
+      color: #c77dff;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .vip-benefit-item p {
+      font-size: 0.88rem;
+      color: var(--text-white);
+      line-height: 1.3;
+    }
+
+    .vip-obs-box {
+      background: rgba(255, 0, 85, 0.05);
+      border: 1px dashed #ff0055;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--text-gray);
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    .btn-vip {
+      background: linear-gradient(135deg, #7b2cbf 0%, #9d4edd 100%);
+      color: #FFF;
+      box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+    }
+
+    /* Cartões Genéricos */
+    .card {
+      background-color: var(--bg-card);
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card i { color: var(--primary); margin-bottom: 8px; }
+
+    /* Botões Modernos */
+    .btn {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #000;
+      border: none;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 15px rgba(0, 240, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-wsp {
+      background: linear-gradient(135deg, #00E676 0%, #00B0FF 100%);
+      color: #000;
+      box-shadow: 0 4px 15px rgba(0, 230, 118, 0.25);
+    }
+
+    .btn-insta {
+      background: linear-gradient(135deg, #833AB4 0%, #FD1D1D 50%, #FCB045 100%);
+      color: #FFF;
+      box-shadow: 0 4px 15px rgba(253, 29, 29, 0.25);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+      color: #000;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-disabled {
+      background: #334155 !important;
+      color: #94A3B8 !important;
+      box-shadow: none !important;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      box-shadow: none;
+    }
+
+    /* Formulários */
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.85rem; color: var(--text-gray); margin-bottom: 5px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 12px;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: white;
+      outline: none;
+      font-size: 0.9rem;
+    }
+
+    /* Menu Inferior - 5 Itens */
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background-color: rgba(22, 27, 38, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 1000;
+    }
+
+    .nav-item {
+      color: var(--text-gray);
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      gap: 3px;
+      cursor: pointer;
+      width: 20%;
+      transition: color 0.2s ease;
+    }
+
+    .nav-item.active { color: var(--primary); }
+    .nav-item.vip-tab.active { color: #c77dff; }
+
+    .admin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Cabeçalho -->
+    <header>
+      <a href="https://jim.com/a/jetechcell" target="_blank">
+        <img src="1000060676.png" alt="Logo Jetech Cell">
+      </a>
+    </header>
+
+    <!-- TELA INICIAL -->
+    <div id="home" class="section active">
+      <div class="brand-card">
+        <h1 class="brand-title">JETECH CELL</h1>
+        <div class="brand-subtitle">Assistência Técnica e Acessórios</div>
+      </div>
+
+      <div class="info-box">
+        <div class="info-item">
+          <i data-lucide="map-pin"></i>
+          <div>
+            <strong>Endereço</strong>
+            <p>Rua Araçuaí 36 Centro - Padre Paraíso MG</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <i data-lucide="clock"></i>
+          <div>
+            <strong>Horário de Funcionamento</strong>
+            <p>Seg a Sex: 07:00 às 18:00 hs<br>Sáb: 07:00 às 16:00 hs</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-box">
+        <!-- BOTÃO CLIENTE VIP EM DESTAQUE -->
+        <button class="btn btn-vip" onclick="switchTab('vip')">
+          <i data-lucide="crown"></i> Conheça o Cliente VIP
+        </button>
+
+        <a href="https://wa.me/5533984338642" class="btn btn-wsp" target="_blank">
+          <i data-lucide="message-circle"></i> Falar no WhatsApp
+        </a>
+
+        <a href="https://instagram.com/jetechcell" class="btn btn-insta" target="_blank">
+          <i data-lucide="instagram"></i> Siga no Instagram @jetechcell
+        </a>
+
+        <a href="https://jim.com/a/jetechcell" class="btn" target="_blank">
+          <i data-lucide="globe"></i> Acessar Nosso Site
+        </a>
+      </div>
+    </div>
+
+    <!-- TELA: CLIENTE VIP -->
+    <div id="vip" class="section">
+      <h3 class="section-title" style="color: #c77dff;"><i data-lucide="crown"></i> Clube Cliente VIP</h3>
+      
+      <div class="vip-card">
+        <div class="vip-title">
+          <i data-lucide="sparkles"></i> Benefícios Exclusivos
+        </div>
+
+        <div class="vip-price-box">
+          <span style="font-size:0.85rem; color:var(--text-gray); display:block;">Assinatura Mensal</span>
+          <div class="vip-price">R$ 24,90 <span style="font-size:1rem; font-weight:normal; color:var(--text-gray);">/mês</span></div>
+        </div>
+
+        <div class="vip-benefits-list">
+          <div class="vip-benefit-item">
+            <i data-lucide="percent"></i>
+            <p><strong>50% de desconto</strong> em troca de telas, baterias e conectores.</p>
+          </div>
+
+          <div class="vip-benefit-item">
+            <i data-lucide="gift"></i>
+            <p>Uma película de vidro 3D, ou uma capinha, ou um cabo de carregamento inclusos todo mês.</p>
+          </div>
+
+          <div class="vip-benefit-item">
+            <i data-lucide="shopping-bag"></i>
+            <p><strong>25% de Desconto</strong> em todos os acessórios da loja.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-wsp" onclick="assinarVipWhatsApp()">
+          <i data-lucide="crown"></i> Quero Ser Cliente VIP Agora
+        </button>
+      </div>
+
+      <!-- Caixa de Observação e Regras -->
+      <div class="vip-obs-box">
+        <strong style="color:#ff0055; display:block; margin-bottom:6px; font-size:0.85rem;">
+          <i data-lucide="alert-circle" size="14"></i> Observações e Regras do Serviço:
+        </strong>
+        • O benefício é para <strong>apenas um cliente e o celular cadastrado</strong>, não valendo para terceiros ou outros modelos de celulares.<br><br>
+        • Só terá o desconto de 50% em troca de telas, baterias e conectores para <strong>serviços feitos com peças da loja</strong>.<br><br>
+        • As películas, capinhas ou cabos <strong>não são cumulativos</strong>, o cliente terá apenas <strong>uma opção no mês</strong> e são válidos para itens de valor <strong>de até R$ 20,00</strong>.<br><br>
+        • Para ter o benefício é cobrado um valor mensal de <strong>R$ 24,90 todo mês</strong>. Se houver atraso no pagamento, <strong>serão cancelados os benefícios</strong> e para recuperá-los será necessário fazer um novo cadastro do celular.
+      </div>
+    </div>
+
+    <!-- TELA SERVIÇOS -->
+    <div id="servicos" class="section">
+      <h3 class="section-title"><i data-lucide="wrench"></i> Nossos Serviços</h3>
+      <div id="services-list" style="display:flex; flex-direction:column; gap:10px;">
+        <!-- Lista de Serviços -->
+      </div>
+    </div>
+
+    <!-- TELA LOGIN & CADASTRO + CHECK-IN -->
+    <div id="login" class="section">
+      
+      <!-- Visão 1: Formulário de Autenticação -->
+      <div id="auth-box">
+        <div class="auth-toggle">
+          <button id="tab-btn-login" class="active" onclick="toggleAuthMode('login')">Entrar</button>
+          <button id="tab-btn-register" onclick="toggleAuthMode('register')">Criar Conta</button>
+        </div>
+
+        <div class="auth-card">
+          <!-- Formulário de Login -->
+          <form id="form-login" onsubmit="realizarLogin(event)">
+            <h3 style="margin-bottom:15px; color:var(--primary); text-align:center;">
+              <i data-lucide="log-in"></i> Acesse sua Conta
+            </h3>
+            
+            <div class="form-group">
+              <label>E-mail ou WhatsApp</label>
+              <input type="text" id="login-credencial" required placeholder="Ex: email@dominio.com ou (33) 98433-8642">
+            </div>
+
+            <div class="form-group">
+              <label>Sua Senha</label>
+              <input type="password" id="login-senha" required placeholder="Digite sua senha">
+            </div>
+
+            <button type="submit" class="btn">Entrar no Aplicativo</button>
+          </form>
+
+          <!-- Formulário de Cadastro -->
+          <form id="form-register" style="display:none;" onsubmit="realizarCadastro(event)">
+            <h3 style="margin-bottom:15px; color:var(--primary); text-align:center;">
+              <i data-lucide="user-plus"></i> Cadastro de Cliente
+            </h3>
+
+            <div class="form-group">
+              <label>Seu Nome Completo</label>
+              <input type="text" id="reg-nome" required placeholder="Ex: Maria Silva">
+            </div>
+
+            <div class="form-group">
+              <label>Tipo de Acesso</label>
+              <select id="reg-tipo" onchange="alterarPlaceholderCadastro()">
+                <option value="whatsapp">Cadastrar com WhatsApp</option>
+                <option value="email">Cadastrar com E-mail</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label id="lbl-credencial">WhatsApp</label>
+              <input type="text" id="reg-credencial" required placeholder="(33) 98433-8642">
+            </div>
+
+            <div class="form-group">
+              <label>Crie uma Senha</label>
+              <input type="password" id="reg-senha" required placeholder="Sua senha secreta">
+            </div>
+
+            <!-- CAMPO ADICIONADO: CÓDIGO DE CONVITE -->
+            <div class="form-group" style="background: rgba(0, 240, 255, 0.05); padding: 10px; border-radius: 8px; border: 1px dashed var(--primary);">
+              <label style="color: var(--primary); font-weight: bold;">
+                <i data-lucide="gift" size="14"></i> Código de Convite de Amigo (Opcional)
+              </label>
+              <input type="text" id="reg-codigo-convite" placeholder="Ex: MARIA1234" style="text-transform: uppercase;">
+              <span style="font-size: 0.75rem; color: var(--text-gray); display: block; margin-top: 4px;">
+                Digite o código de quem te indicou e ganhe +20 pontos bônus!
+              </span>
+            </div>
+
+            <button type="submit" class="btn btn-wsp">Cadastrar e Ganhar Pontos</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Visão 2: Painel de Recompensas do Usuário Logado -->
+      <div id="user-logged-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+          <span id="welcome-message" style="color:var(--text-white); font-weight:700;"></span>
+          
+          <div style="display:flex; gap:10px;">
+            <button onclick="adicionarLembreteCalendario()" style="background:rgba(0, 240, 255, 0.15); border:1px solid var(--primary); color:var(--primary); padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem; font-weight:bold; display:flex; align-items:center; gap:4px;">
+              <i data-lucide="calendar" size="12"></i> Lembrete no Calendário
+            </button>
+            <button onclick="fazerSair()" style="background:none; border:none; color:var(--text-gray); cursor:pointer; display:flex; align-items:center; gap:4px; font-size:0.8rem;">
+              <i data-lucide="log-out" size="14"></i> Sair
+            </button>
+          </div>
+        </div>
+
+        <div class="reward-banner">
+          <div class="reward-title">
+            <i data-lucide="award"></i> Pontos Válidos
+          </div>
+          <div class="points-display" id="user-points">0 PTS</div>
+          <div class="value-display" id="user-value">Desconto: R$ 0,00</div>
+          
+          <button id="btn-checkin" class="btn btn-gold" onclick="fazerCheckinDiario()" style="margin-bottom: 10px;">
+            <i data-lucide="check-circle-2"></i> Fazer Login de Hoje
+          </button>
+
+          <!-- Botão para Resgate de Pontos -->
+          <button id="btn-resgatar" class="btn btn-wsp" onclick="resgatarPontosWhatsApp()">
+            <i data-lucide="send"></i> Resgatar Pontos no WhatsApp
+          </button>
+        </div>
+
+        <!-- SEÇÃO: INDIQUE E GANHE -->
+        <div class="invite-box">
+          <h4 style="font-size:0.95rem; color:var(--text-white);"><i data-lucide="users" size="16"></i> Indique Amigos e Ganhe Pontos!</h4>
+          <p style="font-size:0.8rem; color:var(--text-gray); margin-top:4px;">Seu amigo ganha <strong>+20 PTS</strong> e você também ganha <strong>+20 PTS</strong> quando ele se cadastrar com seu código!</p>
+          <div class="invite-code-tag" id="display-invite-code">CÓDIGO</div>
+          <button class="btn btn-outline" onclick="compartilharCodigoWhatsApp()" style="padding: 8px 12px; font-size: 0.85rem;">
+            <i data-lucide="share-2" size="14"></i> Convidar no WhatsApp
+          </button>
+        </div>
+
+        <!-- Grade dos Dias da Semana -->
+        <h4 style="font-size:0.9rem; margin-bottom:8px; color:var(--text-gray);">Progresso Semanal (Seg a Dom):</h4>
+        <div class="days-grid">
+          <div class="day-card" id="day-1">
+            <span class="day-name">Seg</span>
+            <span class="day-icon"><i data-lucide="circle" size="16"></i></span>
+            <span class="day-pts">+1pt</span>
+          </div>
+          <div class="day-card" id="day-2">
+            <span class="day-name">Ter</span>
+            <span class="day-icon"><i data-lucide="circle" size="16"></i></span>
+            <span class="day-pts">+2pts</span>
+          </div>
+          <div class="day-card" id="day-3">
+            <span class="day-name">Qua</span>
+            <span class="day-icon"><i data-lucide="circle" size="16"></i></span>
+            <span class="day-pts">+3pts</span>
+          </div>
+          <div class="day-card" id="day-4">
+            <span class="day-name">Qui</span>
+            <span class="day-icon"><i data-lucide="circle" size="16"></i></span>
+            <span class="day-pts">+4pts</span>
+          </div>
+          <div class="day-card" id="day-5">
+            <span class="day-name">Sex</span>
+            <span class="day-icon"><i data-lucide="circle" size="16"></i></span>
+            <span class="day-pts">+5pts</span>
+          </div>
+          <div class="day-card" id="day-6">
+            <span class="day-name">Sáb</span>
+            <span class="day-icon"><i data-lucide="circle" size="16"></i></span>
+            <span class="day-pts">+6pts</span>
+          </div>
+          <div class="day-card bonus" id="day-7">
+            <span class="day-name">Dom</span>
+            <span class="day-icon"><i data-lucide="gift" size="16" style="color:var(--gold);"></i></span>
+            <span class="day-pts">+7pts</span>
+          </div>
+        </div>
+
+        <!-- Caixa de Observação -->
+        <div class="obs-box">
+          <strong style="color:var(--text-white); display:block; margin-bottom:4px;">
+            <i data-lucide="info" size="14"></i> Regras de Pontuação e Validade:
+          </strong>
+          • Pontuação crescente: Dia 1 = 1pt ... até Dia 7 = 7pts!<br>
+          • <strong>Importante:</strong> Se não fizer check-in diariamente, seu progresso volta ao 1º dia!<br>
+          • Cada ponto acumulado vale exatamente <strong>R$ 0,10 centavos</strong> de desconto.<br>
+          • <strong>Validade:</strong> Cada ponto expira exatamente após <strong>30 dias</strong> do seu check-in.
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TELA ORÇAMENTO -->
+    <div id="orcamento" class="section">
+      <h3 class="section-title"><i data-lucide="calculator"></i> Solicitar Orçamento</h3>
+      <form id="form-orcamento" onsubmit="enviarOrcamento(event)">
+        <div class="form-group">
+          <label>Seu Nome</label>
+          <input type="text" id="orc-nome" required placeholder="Ex: João Silva">
+        </div>
+        <div class="form-group">
+          <label>Modelo do Aparelho</label>
+          <input type="text" id="orc-modelo" required placeholder="Ex: iPhone 11, Samsung GS21">
+        </div>
+        <div class="form-group">
+          <label>Descrição do Problema</label>
+          <textarea id="orc-problema" rows="4" required placeholder="Ex: Tela quebrada, não carrega..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-wsp">
+          <i data-lucide="message-circle"></i> Enviar p/ WhatsApp
+        </button>
+      </form>
+    </div>
+
+    <!-- TELA PAINEL ADMIN -->
+    <div id="admin" class="section">
+      <h3 class="section-title"><i data-lucide="settings"></i> Painel Administrativo</h3>
+      
+      <div class="admin-card">
+        <h4>Alterar Promoção Principal</h4>
+        <div class="form-group" style="margin-top:10px;">
+          <input type="text" id="admin-promo-title" placeholder="Título da Promoção">
+        </div>
+        <div class="form-group">
+          <input type="text" id="admin-promo-desc" placeholder="Descrição da Promoção">
+        </div>
+        <button onclick="salvarPromocao()" class="btn">Atualizar Promoção</button>
+      </div>
+    </div>
+
+    <!-- Navegação Inferior -->
+    <nav class="nav-bar">
+      <button class="nav-item active" onclick="switchTab('home')">
+        <i data-lucide="home"></i>Início
+      </button>
+
+      <button class="nav-item vip-tab" onclick="switchTab('vip')">
+        <i data-lucide="crown"></i>VIP
+      </button>
+
+      <button class="nav-item" onclick="switchTab('servicos')">
+        <i data-lucide="wrench"></i>Serviços
+      </button>
+      
+      <button class="nav-item" onclick="switchTab('login')">
+        <i data-lucide="user-check"></i>Login
+      </button>
+      
+      <button class="nav-item" onclick="switchTab('orcamento')">
+        <i data-lucide="calculator"></i>Orçamento
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    // Configurações Globais (33 98433-8642)
+    const NUMERO_WHATSAPP = "5533984338642";
+
+    // Base de Serviços
+    const serviços = [
+      "Troca de Tela", "Troca de Bateria", "Troca de Conector",
+      "Desbloqueio", "Backup de Dados", "Atualização de Software", "Outros Reparos"
+    ];
+
+    // Variáveis Globais de Estado
+    let usuarioLogado = null;
+    let contasCadastradas = [];
+    let historicoPontos = [];
+    let diasConcluidos = 0;
+    let ultimoLogin = "";
+    let dataUltimoCheckin = null;
+
+    // Inicialização do Sistema
+    document.addEventListener("DOMContentLoaded", () => {
+      carregarDadosArmazenados();
+      lucide.createIcons();
+      renderServicos();
+      verificarSessaoUsuario();
+    });
+
+    // Função de Lembrete: Google Calendar
+    function adicionarLembreteCalendario() {
+      const titulo = encodeURIComponent("Check-in Diário JETECH CELL 🚀");
+      const detalhes = encodeURIComponent("Abra o aplicativo da JETECH CELL para garantir seus pontos diários e resgatar descontos!");
+      
+      const agora = new Date();
+      const ano = agora.getFullYear();
+      const mes = String(agora.getMonth() + 1).padStart(2, '0');
+      const dia = String(agora.getDate()).padStart(2, '0');
+      
+      const dataInicio = `${ano}${mes}${dia}T090000Z`;
+      const dataFim = `${ano}${mes}${dia}T091500Z`;
+
+      const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${titulo}&details=${detalhes}&dates=${dataInicio}/${dataFim}&recur=RRULE:FREQ=DAILY`;
+
+      window.open(calendarUrl, '_blank');
+    }
+
+    // Leitura do localStorage
+    function carregarDadosArmazenados() {
+      try {
+        usuarioLogado = JSON.parse(localStorage.getItem('jetech_usuario_ativo')) || null;
+        contasCadastradas = JSON.parse(localStorage.getItem('jetech_contas')) || [];
+        historicoPontos = JSON.parse(localStorage.getItem('jetech_historico_pontos')) || [];
+        diasConcluidos = parseInt(localStorage.getItem('jetech_dias_concluidos')) || 0;
+        ultimoLogin = localStorage.getItem('jetech_ultimo_login') || "";
+        dataUltimoCheckin = localStorage.getItem('jetech_data_ultimo_checkin') || null;
+      } catch (err) {
+        console.error("Erro ao carregar dados do localStorage:", err);
+      }
+    }
+
+    // Navegação entre Telas
+    function switchTab(tabId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      
+      document.getElementById(tabId).classList.add('active');
+      
+      const activeBtn = Array.from(document.querySelectorAll('.nav-item'))
+        .find(btn => btn.getAttribute('onclick').includes(tabId));
+      if(activeBtn) activeBtn.classList.add('active');
+      
+      window.scrollTo(0,0);
+    }
+
+    // Renderizar Serviços
+    function renderServicos() {
+      const container = document.getElementById('services-list');
+      container.innerHTML = serviços.map(s => `
+        <div class="card" style="flex-direction:row; justify-content:space-between; align-items:center;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <i data-lucide="check-circle"></i>
+            <h3>${s}</h3>
+          </div>
+          <button class="btn btn-outline" style="width:auto; padding:5px 10px;" onclick="switchTab('orcamento')">Pedir</button>
+        </div>
+      `).join('');
+    }
+
+    // Alternar entre Login e Cadastro
+    function toggleAuthMode(mode) {
+      const formLogin = document.getElementById('form-login');
+      const formRegister = document.getElementById('form-register');
+      const btnLogin = document.getElementById('tab-btn-login');
+      const btnRegister = document.getElementById('tab-btn-register');
+
+      if (mode === 'login') {
+        formLogin.style.display = 'block';
+        formRegister.style.display = 'none';
+        btnLogin.classList.add('active');
+        btnRegister.classList.remove('active');
+      } else {
+        formLogin.style.display = 'none';
+        formRegister.style.display = 'block';
+        btnRegister.classList.add('active');
+        btnLogin.classList.remove('active');
+      }
+    }
+
+    function alterarPlaceholderCadastro() {
+      const tipo = document.getElementById('reg-tipo').value;
+      const lbl = document.getElementById('lbl-credencial');
+      const input = document.getElementById('reg-credencial');
+
+      if (tipo === 'whatsapp') {
+        lbl.innerText = 'WhatsApp';
+        input.placeholder = '(33) 98433-8642';
+      } else {
+        lbl.innerText = 'E-mail';
+        input.placeholder = 'email@dominio.com';
+      }
+    }
+
+    // Gera um código de convite baseado no nome ou aleatório
+    function gerarCodigoUnico(nome) {
+      const parteNome = nome.trim().split(' ')[0].replace(/[^a-zA-Z]/g, '').toUpperCase();
+      const numAleatorio = Math.floor(1000 + Math.random() * 9000);
+      return `${parteNome}${numAleatorio}`;
+    }
+
+    // Lógica de Cadastro com Código de Convite (20 PONTOS PARA CADA)
+    function realizarCadastro(e) {
+      e.preventDefault();
+      const nome = document.getElementById('reg-nome').value;
+      const credencial = document.getElementById('reg-credencial').value;
+      const senha = document.getElementById('reg-senha').value;
+      const codigoConviteInput = document.getElementById('reg-codigo-convite').value.trim().toUpperCase();
+
+      const jaExiste = contasCadastradas.find(c => c.credencial === credencial);
+      if (jaExiste) {
+        alert("Já existe uma conta cadastrada com este E-mail ou WhatsApp!");
+        return;
+      }
+
+      // Gera código exclusivo para este novo cliente
+      const meuCodigoConvite = gerarCodigoUnico(nome);
+
+      const novoUsuario = { 
+        nome, 
+        credencial, 
+        senha, 
+        codigoConvite: meuCodigoConvite 
+      };
+
+      contasCadastradas.push(novoUsuario);
+      localStorage.setItem('jetech_contas', JSON.stringify(contasCadastradas));
+
+      usuarioLogado = novoUsuario;
+      localStorage.setItem('jetech_usuario_ativo', JSON.stringify(usuarioLogado));
+
+      let historicoInicial = [];
+      const timestampAtual = new Date().getTime();
+      const hojeStr = new Date().toLocaleDateString('pt-BR');
+
+      // Se inseriu um código de convite válido ao se cadastrar
+      if (codigoConviteInput !== "") {
+        const quemIndicou = contasCadastradas.find(c => c.codigoConvite === codigoConviteInput);
+        
+        if (quemIndicou) {
+          // Bônus para o novo cliente (+20 PTS)
+          historicoInicial.push({
+            pontos: 20,
+            timestamp: timestampAtual,
+            dataStr: hojeStr,
+            origem: "Bônus de Indicação Recebida"
+          });
+
+          // Bônus para quem indicou (+20 PTS)
+          const chaveHistoricoIndicador = `jetech_historico_pontos_${quemIndicou.credencial}`;
+          let histQuemIndicou = JSON.parse(localStorage.getItem(chaveHistoricoIndicador)) || [];
+          
+          histQuemIndicou.push({
+            pontos: 20,
+            timestamp: timestampAtual,
+            dataStr: hojeStr,
+            origem: `Indicação do amigo: ${nome}`
+          });
+
+          localStorage.setItem(chaveHistoricoIndicador, JSON.stringify(histQuemIndicou));
+          
+          alert(`🎉 Cadastro realizado com sucesso!\nVocê usou o código de ${quemIndicou.nome}.\n\n✨ Você ganhou +20 PTS e ${quemIndicou.nome} também ganhou +20 PTS!`);
+        } else {
+          alert(`Conta criada com sucesso!\nO código de convite digitado não foi encontrado, mas você já pode começar seu check-in!`);
+        }
+      } else {
+        alert(`Conta criada com sucesso! Seja bem-vindo(a), ${nome}!`);
+      }
+
+      historicoPontos = historicoInicial;
+      localStorage.setItem(`jetech_historico_pontos_${credencial}`, JSON.stringify(historicoPontos));
+      localStorage.setItem('jetech_historico_pontos', JSON.stringify(historicoPontos));
+
+      verificarSessaoUsuario();
+    }
+
+    // Compartilhar código de indicação via WhatsApp
+    function compartilharCodigoWhatsApp() {
+      if (!usuarioLogado || !usuarioLogado.codigoConvite) return;
+
+      const codigo = usuarioLogado.codigoConvite;
+      const texto = `*JETECH CELL - Ganhe Descontos!*%0A%0AUse o meu código de convite *${codigo}* ao se cadastrar no aplicativo da JETECH CELL e nós DOIS ganharemos *20 Pontos Bônus* para trocar por descontos em consertos e acessórios!%0A%0AAcesse o site da loja e cadastre-se!`;
+
+      const url = `https://wa.me/?text=${texto}`;
+      window.open(url, '_blank');
+    }
+
+    // Lógica de Login
+    function realizarLogin(e) {
+      e.preventDefault();
+      const credencial = document.getElementById('login-credencial').value;
+      const senha = document.getElementById('login-senha').value;
+
+      const conta = contasCadastradas.find(c => c.credencial === credencial && c.senha === senha);
+
+      if (conta) {
+        // Se a conta antiga não tinha código, gera um agora
+        if (!conta.codigoConvite) {
+          conta.codigoConvite = gerarCodigoUnico(conta.nome);
+          localStorage.setItem('jetech_contas', JSON.stringify(contasCadastradas));
+        }
+
+        usuarioLogado = conta;
+        localStorage.setItem('jetech_usuario_ativo', JSON.stringify(usuarioLogado));
+        
+        // Carrega o histórico individual do usuário
+        const histUsuario = localStorage.getItem(`jetech_historico_pontos_${credencial}`);
+        if (histUsuario) {
+          historicoPontos = JSON.parse(histUsuario);
+          localStorage.setItem('jetech_historico_pontos', JSON.stringify(historicoPontos));
+        } else {
+          historicoPontos = JSON.parse(localStorage.getItem('jetech_historico_pontos')) || [];
+        }
+
+        alert(`Login realizado com sucesso! Olá, ${conta.nome}.`);
+        verificarSessaoUsuario();
+      } else {
+        alert("E-mail/WhatsApp ou senha incorretos! Tente novamente ou crie uma conta.");
+      }
+    }
+
+    // Sair da Conta
+    function fazerSair() {
+      localStorage.removeItem('jetech_usuario_ativo');
+      usuarioLogado = null;
+      verificarSessaoUsuario();
+    }
+
+    // Verifica se usuário está logado
+    function verificarSessaoUsuario() {
+      const authBox = document.getElementById('auth-box');
+      const userBox = document.getElementById('user-logged-box');
+
+      if (usuarioLogado) {
+        authBox.style.display = 'none';
+        userBox.style.display = 'block';
+        document.getElementById('welcome-message').innerText = `Olá, ${usuarioLogado.nome}!`;
+        
+        // Garante e exibe o código de convite do usuário
+        if (!usuarioLogado.codigoConvite) {
+          usuarioLogado.codigoConvite = gerarCodigoUnico(usuarioLogado.nome);
+          localStorage.setItem('jetech_usuario_ativo', JSON.stringify(usuarioLogado));
+        }
+        document.getElementById('display-invite-code').innerText = usuarioLogado.codigoConvite;
+
+        if (document.getElementById('orc-nome')) {
+          document.getElementById('orc-nome').value = usuarioLogado.nome;
+        }
+
+        // Carrega histórico do usuário logado
+        const histUsuario = localStorage.getItem(`jetech_historico_pontos_${usuarioLogado.credencial}`);
+        if (histUsuario) {
+          historicoPontos = JSON.parse(histUsuario);
+        }
+
+        verificarQuebraDeSequencia();
+        atualizarPainelLogin();
+      } else {
+        authBox.style.display = 'block';
+        userBox.style.display = 'none';
+      }
+    }
+
+    // Verifica a sequência de check-in
+    function verificarQuebraDeSequencia() {
+      if (!dataUltimoCheckin) return;
+
+      const hoje = new Date();
+      hoje.setHours(0, 0, 0, 0);
+
+      const ultimaData = new Date(parseInt(dataUltimoCheckin));
+      ultimaData.setHours(0, 0, 0, 0);
+
+      const diferencaDias = Math.round((hoje - ultimaData) / (1000 * 60 * 60 * 24));
+
+      if (diferencaDias > 1) {
+        diasConcluidos = 0;
+        localStorage.setItem('jetech_dias_concluidos', 0);
+      }
+    }
+
+    // Soma Exata dos Pontos
+    function calcularPontosValidos() {
+      const agora = new Date().getTime();
+      const trintaDiasEmMs = 30 * 24 * 60 * 60 * 1000;
+
+      const historicoValido = historicoPontos.filter(item => {
+        return item && item.timestamp && (agora - item.timestamp) <= trintaDiasEmMs;
+      });
+
+      if (historicoValido.length !== historicoPontos.length) {
+        historicoPontos = historicoValido;
+        localStorage.setItem('jetech_historico_pontos', JSON.stringify(historicoPontos));
+        if (usuarioLogado) {
+          localStorage.setItem(`jetech_historico_pontos_${usuarioLogado.credencial}`, JSON.stringify(historicoPontos));
+        }
+      }
+
+      let total = 0;
+      for (let i = 0; i < historicoPontos.length; i++) {
+        total += parseInt(historicoPontos[i].pontos) || 0;
+      }
+      return total;
+    }
+
+    // Fazer Check-in
+    function fazerCheckinDiario() {
+      carregarDadosArmazenados();
+      const hojeStr = new Date().toLocaleDateString('pt-BR');
+
+      if (ultimoLogin === hojeStr) {
+        alert("Você já fez seu login diário hoje! Volte amanhã para ganhar mais pontos.");
+        return;
+      }
+
+      verificarQuebraDeSequencia();
+
+      diasConcluidos = (diasConcluidos >= 7) ? 1 : (diasConcluidos + 1);
+
+      const pontosGanhos = diasConcluidos;
+      const timestampAtual = new Date().getTime();
+
+      historicoPontos.push({
+        pontos: pontosGanhos,
+        timestamp: timestampAtual,
+        dataStr: hojeStr
+      });
+
+      ultimoLogin = hojeStr;
+      dataUltimoCheckin = timestampAtual;
+
+      localStorage.setItem('jetech_historico_pontos', JSON.stringify(historicoPontos));
+      if (usuarioLogado) {
+        localStorage.setItem(`jetech_historico_pontos_${usuarioLogado.credencial}`, JSON.stringify(historicoPontos));
+      }
+      localStorage.setItem('jetech_dias_concluidos', diasConcluidos);
+      localStorage.setItem('jetech_ultimo_login', hojeStr);
+      localStorage.setItem('jetech_data_ultimo_checkin', dataUltimoCheckin);
+
+      const totalPontos = calcularPontosValidos();
+      const valorDesconto = (totalPontos * 0.10).toFixed(2).replace('.', ',');
+
+      alert(`🎉 Check-in do Dia ${diasConcluidos} realizado com sucesso!\n\n+${pontosGanhos} Ponto(s) adicionados.\nSaldo atual: ${totalPontos} PTS (R$ ${valorDesconto} em desconto).`);
+
+      if (diasConcluidos === 7) {
+        localStorage.setItem('jetech_dias_concluidos', 0);
+        diasConcluidos = 0;
+      }
+
+      atualizarPainelLogin();
+    }
+
+    // Resgate dos Pontos via WhatsApp
+    function resgatarPontosWhatsApp() {
+      const totalPontosValidos = calcularPontosValidos();
+      
+      if (totalPontosValidos <= 0) {
+        alert("Você ainda não possui pontos acumulados para resgatar.");
+        return;
+      }
+
+      const valorDesconto = (totalPontosValidos * 0.10).toFixed(2).replace('.', ',');
+      const nomeCliente = usuarioLogado ? usuarioLogado.nome : "Cliente";
+
+      const confirmar = confirm(`Deseja resgatar R$ ${valorDesconto} de desconto (${totalPontosValidos} PTS) no seu próximo serviço?\n\nIsso enviará a mensagem no WhatsApp e zerará seus pontos atuais.`);
+      
+      if (confirmar) {
+        const mensagem = `*SOLICITAÇÃO DE RESGATE DE PONTOS - JETECH CELL*%0A%0A` +
+                         `*Cliente:* ${encodeURIComponent(nomeCliente)}%0A` +
+                         `*Pontos Resgatados:* ${totalPontosValidos} PTS%0A` +
+                         `*Desconto Aplicado:* R$ ${valorDesconto}%0A%0A` +
+                         `_Solicito a aplicação deste desconto no meu orçamento/serviço._`;
+
+        const urlWhatsApp = `https://wa.me/${NUMERO_WHATSAPP}?text=${mensagem}`;
+        
+        historicoPontos = [];
+        diasConcluidos = 0;
+        
+        localStorage.setItem('jetech_historico_pontos', JSON.stringify(historicoPontos));
+        if (usuarioLogado) {
+          localStorage.setItem(`jetech_historico_pontos_${usuarioLogado.credencial}`, JSON.stringify(historicoPontos));
+        }
+        localStorage.setItem('jetech_dias_concluidos', 0);
+
+        atualizarPainelLogin();
+        window.open(urlWhatsApp, '_blank');
+      }
+    }
+
+    // Assinar o Cliente VIP via WhatsApp
+    function assinarVipWhatsApp() {
+      const nomeCliente = usuarioLogado ? usuarioLogado.nome : "Cliente";
+      const mensagem = `*SOLICITAÇÃO DE ASSINATURA - CLIENTE VIP*%0A%0A` +
+                       `*Cliente:* ${encodeURIComponent(nomeCliente)}%0A` +
+                       `*Plano:* Cliente VIP (R$ 24,90/mês)%0A%0A` +
+                       `_Olá! Gostaria de fazer o cadastro do meu celular no Plano VIP para garantir meus benefícios._`;
+
+      const urlWhatsApp = `https://wa.me/${NUMERO_WHATSAPP}?text=${mensagem}`;
+      window.open(urlWhatsApp, '_blank');
+    }
+
+    // Atualiza Painel do Cliente
+    function atualizarPainelLogin() {
+      const totalPontosValidos = calcularPontosValidos();
+      const valorReais = (totalPontosValidos * 0.10).toFixed(2).replace('.', ',');
+      
+      document.getElementById('user-points').innerText = `${totalPontosValidos} PTS`;
+      document.getElementById('user-value').innerText = `Desconto: R$ ${valorReais}`;
+
+      const hojeStr = new Date().toLocaleDateString('pt-BR');
+      const btnCheckin = document.getElementById('btn-checkin');
+
+      if (ultimoLogin === hojeStr) {
+        btnCheckin.innerText = "Login de Hoje Concluído ✓";
+        btnCheckin.className = "btn btn-disabled";
+        btnCheckin.disabled = true;
+      } else {
+        btnCheckin.innerHTML = `<i data-lucide="check-circle-2"></i> Fazer Login de Hoje`;
+        btnCheckin.className = "btn btn-gold";
+        btnCheckin.disabled = false;
+      }
+
+      for (let i = 1; i <= 7; i++) {
+        const dayCard = document.getElementById(`day-${i}`);
+        if (!dayCard) continue;
+
+        const iconContainer = dayCard.querySelector('.day-icon');
+
+        if (i <= diasConcluidos) {
+          dayCard.classList.add('completed');
+          if (iconContainer) iconContainer.innerHTML = `<i data-lucide="check-circle-2" size="16"></i>`;
+        } else {
+          dayCard.classList.remove('completed');
+          if (iconContainer) {
+            if (i === 7) {
+              iconContainer.innerHTML = `<i data-lucide="gift" size="16" style="color:var(--gold);"></i>`;
+            } else {
+              iconContainer.innerHTML = `<i data-lucide="circle" size="16"></i>`;
+            }
+          }
+        }
+      }
+      
+      lucide.createIcons();
+    }
+
+    // Enviar Orçamento
+    function enviarOrcamento(e) {
+      e.preventDefault();
+      const nome = document.getElementById('orc-nome').value;
+      const modelo = document.getElementById('orc-modelo').value;
+      const problema = document.getElementById('orc-problema').value;
+      const totalPontosValidos = calcularPontosValidos();
+
+      const texto = `*NOVO ORÇAMENTO - JETECH CELL*%0A%0A*Cliente:* ${encodeURIComponent(nome)}%0A*Modelo:* ${encodeURIComponent(modelo)}%0A*Problema:* ${encodeURIComponent(problema)}%0A*Pontos Válidos:* ${totalPontosValidos} PTS (R$ ${(totalPontosValidos*0.10).toFixed(2)})`;
+      const url = `https://wa.me/${NUMERO_WHATSAPP}?text=${texto}`;
+      
+      window.open(url, '_blank');
+    }
+
+    // Painel Admin
+    function salvarPromocao() {
+      const titulo = document.getElementById('admin-promo-title').value;
+      const desc = document.getElementById('admin-promo-desc').value;
+
+      if(titulo) localStorage.setItem('topcell_promo_title', titulo);
+      if(desc) localStorage.setItem('topcell_promo_desc', desc);
+
+      alert('Promoção atualizada!');
+    }
+  </script>
+</body>
+</html>
